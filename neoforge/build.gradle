@@ -1,5 +1,5 @@
 plugins {
-    id 'com.github.johnrengelman.shadow'
+    id 'com.gradleup.shadow'
 }
 
 architectury {
@@ -38,12 +38,12 @@ repositories {
 dependencies {
     neoForge "net.neoforged:neoforge:$rootProject.neoforge_version"
 
-    modImplementation "dev.architectury:architectury-neoforge:$rootProject.architectury_api_version"
+    implementation "dev.architectury:architectury-neoforge:$rootProject.architectury_api_version"
 
-    common(project(path: ':common', configuration: 'namedElements')) { transitive false }
+    common(project(path: ':common')) { transitive false }
     shadowBundle project(path: ':common', configuration: 'transformProductionNeoForge')
 
-    modImplementation("thedarkcolour:kotlinforforge-neoforge:$rootProject.kotlinforforge_version")
+    implementation("thedarkcolour:kotlinforforge-neoforge:$rootProject.kotlinforforge_version")
 
     implementation "com.squareup.okhttp3:okhttp:$rootProject.okhttp_version"
     include "com.squareup.okhttp3:okhttp:$rootProject.okhttp_version"
@@ -68,11 +68,34 @@ processResources {
     }
 }
 
-shadowJar {
-    configurations = [project.configurations.shadowBundle]
-    archiveClassifier = 'dev-shadow'
+tasks.named("assemble") {
+    dependsOn(tasks.named("jar"))
 }
 
-remapJar {
-    input.set shadowJar.archiveFile
+jar {
+    dependsOn shadowJar
+
+    archiveClassifier = null
+
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    from(zipTree(shadowJar.archiveFile))
+}
+
+
+shadowJar {
+    configurations = [project.configurations.shadowBundle]
+    archiveClassifier = 'shadow'
+}
+
+
+configurations {
+    apiElements {
+        outgoing.artifacts.clear()
+        outgoing.artifact(shadowJar)
+    }
+    runtimeElements {
+        outgoing.artifacts.clear()
+        outgoing.artifact(shadowJar)
+    }
 }
