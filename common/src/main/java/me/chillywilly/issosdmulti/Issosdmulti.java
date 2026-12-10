@@ -59,7 +59,7 @@ public final class Issosdmulti {
             int y_start = (int) (matrices.guiHeight() * config.getY());
 
             matrices.blit(RenderPipelines.GUI_TEXTURED, texture, x_start, y_start, 0, 0, 16, 16, 16, 16, 16, 16, -1);
-            matrices.drawString(Minecraft.getInstance().font, ISSValue + "%", x_start + 20, y_start + 4, color, true);
+            matrices.text(Minecraft.getInstance().font, ISSValue + "%", x_start + 20, y_start + 4, color, true);
         });
     }
 
