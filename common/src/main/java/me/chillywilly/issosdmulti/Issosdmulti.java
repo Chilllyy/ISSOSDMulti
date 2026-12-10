@@ -62,7 +62,6 @@ public final class Issosdmulti {
 
     public static void disable() {
         thread.interrupt();
-        LOG.info("Mod Shutting Down");
     }
 
     public static void update(JsonObject object) {
@@ -110,14 +109,15 @@ public final class Issosdmulti {
                     .build();
             while (running && errorcount < 5) {
                 try {
-                    Response response = client.newCall(request).execute();
-                    if (response.code() == 200) {
-                        String json = response.body().string();
-                        JsonObject jsonObject = JsonParser.parseString(json).getAsJsonObject();
-                        update(jsonObject);
-                    } else {
-                        LOG.error(String.format("Webserver provided response code %s", response.code()));
-                        errorcount++;
+                    try (Response response = client.newCall(request).execute()) {
+                        if (response.code() == 200) {
+                            String json = response.body().string();
+                            JsonObject jsonObject = JsonParser.parseString(json).getAsJsonObject();
+                            update(jsonObject);
+                        } else {
+                            LOG.error(String.format("Webserver provided response code %s", response.code()));
+                            errorcount++;
+                        }
                     }
                     Thread.sleep(30000); //Grab every 30 seconds
                 } catch (InterruptedException e) {
