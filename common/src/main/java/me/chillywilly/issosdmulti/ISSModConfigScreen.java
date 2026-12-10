@@ -85,7 +85,8 @@ public class ISSModConfigScreen extends Screen {
                 Minecraft.getInstance().font
         );
 
-        Button widget_toggleUpSoundButton = new Button.Builder(
+
+        Button widget_toggleUpSoundButton = Button.builder(
                 Component.translatable("issosd.config.sound_enabled.text." + String.valueOf(Issosdmulti.config.getUpSoundEnabled())),
                 btn -> {
                     config.setUpSoundEnabled(!Issosdmulti.config.getUpSoundEnabled());
@@ -95,7 +96,7 @@ public class ISSModConfigScreen extends Screen {
                 .width(70)
                 .build();
 
-        Button widget_testUpSoundButton = new Button.Builder(Component.translatable("issosd.config.sound_test_button"), btn -> {
+        Button widget_testUpSoundButton = Button.builder(Component.translatable("issosd.config.sound_test_button"), btn -> {
             playTestSoundToPlayer(widget_upsound, widget_upsound_pitch);
         }).pos(centerX + 130, baseY + 80).width(50).build();
 
@@ -135,7 +136,7 @@ public class ISSModConfigScreen extends Screen {
                 Minecraft.getInstance().font
         );
 
-        Button widget_toggleDownSoundButton = new Button.Builder(
+        Button widget_toggleDownSoundButton = Button.builder(
                 Component.translatable("issosd.config.sound_enabled.text." + String.valueOf(Issosdmulti.config.getDownSoundEnabled())),
                 btn -> {
                     config.setDownSoundEnabled(!Issosdmulti.config.getDownSoundEnabled());
@@ -145,11 +146,11 @@ public class ISSModConfigScreen extends Screen {
                 .width(70)
                 .build();
 
-        Button widget_testDownSoundButton = new Button.Builder(Component.translatable("issosd.config.sound_test_button"), btn -> {
+        Button widget_testDownSoundButton = Button.builder(Component.translatable("issosd.config.sound_test_button"), btn -> {
             playTestSoundToPlayer(widget_downsound, widget_downsound_pitch);
         }).pos(centerX + 130, baseY + 120).width(50).build();
 
-        Button widget_toggleModButton = new Button.Builder(
+        Button widget_toggleModButton = Button.builder(
                 Component.translatable("issosd.config.mod_enabled.text." + String.valueOf(Issosdmulti.config.getEnabled())),
                 btn -> {
                     config.setEnabled(!Issosdmulti.config.getEnabled());
@@ -159,7 +160,7 @@ public class ISSModConfigScreen extends Screen {
                 .width(70)
                 .build();
 
-        Button resetButton = new Button.Builder(Component.translatable("issosd.config.reset_button"), btn -> {
+        Button resetButton = Button.builder(Component.translatable("issosd.config.reset_button"), btn -> {
             config.reset();
             closing = true;
             Minecraft.getInstance().setScreenAndShow(new ISSModConfigScreen());
