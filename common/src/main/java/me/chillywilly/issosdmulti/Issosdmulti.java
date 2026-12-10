@@ -5,14 +5,12 @@ import com.google.gson.JsonParser;
 import dev.architectury.event.events.client.ClientGuiEvent;
 import dev.architectury.event.events.client.ClientLifecycleEvent;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
-import okhttp3.ResponseBody;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -57,7 +55,7 @@ public final class Issosdmulti {
             int x_start = (int) (matrices.guiWidth() * config.getX());
             int y_start = (int) (matrices.guiHeight() * config.getY());
 
-            matrices.blit(RenderPipelines.GUI_TEXTURED, texture, x_start, y_start, 0, 0, 16, 16, 16, 16, 16, 16, -1);
+            matrices.blit(GuiPipeline.TEXTURED, texture, x_start, y_start, 0, 0, 16, 16, 16, 16, 16, 16, -1);
             matrices.text(Minecraft.getInstance().font, ISSValue + "%", x_start + 20, y_start + 4, color, true);
         });
     }
