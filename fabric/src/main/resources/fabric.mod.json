@@ -29,7 +29,7 @@
   ],
   "depends": {
     "fabricloader": ">=0.19.0",
-    "minecraft": "~26.3",
+    "minecraft": "~26.4",
     "java": ">=25",
     "architectury": ">=${architectury_api_version}",
     "fabric-language-kotlin": ">=${fabrickotlin_version}"
