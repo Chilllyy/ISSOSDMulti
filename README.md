@@ -1,6 +1,6 @@
 # What is this?
 I'm not really sure, I found the [ISS Piss Tracker](https://bsky.app/profile/iss-piss-tracker.bsky.social) on Bluesky and decided that it needed a minecraft version.
-This 1.21.11 Fabric/Neoforge mod renders an icon, you can modify where it is on screen
+This 26.1.* Fabric/Neoforge mod renders an icon, you can modify where it is on screen
 
 Released on
 
@@ -16,7 +16,6 @@ Released on
 
 # Features TODO
 - NeoForge Config Screen
-- Migrate from live Lightstreamer data to self-hostable server (allows me to simplify the jarfile and dependencies, aswell as handle jitters better for all of the ISS projects)
 
 # Configuration Options
 - X Position (Relative Position on screen)
@@ -39,7 +38,7 @@ Released on
 https://youtu.be/JwjpDEqPBoI
 
 # How to Build
-Make sure you have JDK 21 installed, I recommend [Adoptium](https://adoptium.net/temurin/releases?version=21&os=any&arch=any)
+Make sure you have JDK 25 installed, I recommend [Adoptium](https://adoptium.net/temurin/releases?version=21&os=any&arch=any)
 ```
 git clone https://github.com/Chilllyy/ISSOSDMulti
 (on linux) chmod +x gradlew
